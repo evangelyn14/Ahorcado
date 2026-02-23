@@ -1,21 +1,22 @@
 import random 
 palabras = ["crisalida","buho","sushi","abrigo","frio","botella","otorrinolaringologo"]
-palabraelegida=(random.choice(palabras))
-resultado = ["_"] * len(palabraelegida)
+palabraelegida=(random.choice(palabras)) #se elije una palabra para jugar
+resultado = ["_"] * len(palabraelegida) #se reemplazan los caracteres por guiones bajos
 intentos = 7
-while intentos > 0 and "_" in resultado:
-    print(" ".join(resultado))
+while intentos > 0 and "_" in resultado: #para permitir jugar mientras tenga vidas
+    print(" ".join(resultado)) #para imprimir la palabra con espacios 
     print(f"te quedan {intentos} intentos")
-    letraescogida = input ("Escribe una letra:").lower()
+    letraescogida = input ("Escribe una letra:").lower() #tomat la letra que ingresaron
     if letraescogida in palabraelegida:
-        for i, letra in enumerate(palabraelegida):
-            if letra == letraescogida:
-                resultado[i] = letraescogida
+        for i, letra in enumerate(palabraelegida): #para recorrer toda la palabra
+            if letra == letraescogida:  #identificar si la letra esta en la palabra
+                resultado[i] = letraescogida #colocar la letra en el lugar
         print("La letra si esta en la palabra")
     else:
         intentos -=1
         print("La letra no esta en la palabra")
-if "_" not in resultado: 
+if "_" not in resultado:        #para finalizar el juego
     print("Correcto la palabra era:", palabraelegida) 
 else: 
     print("Perdiste. La palabra era:", palabraelegida)
+
