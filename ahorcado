@@ -1,0 +1,21 @@
+import random 
+palabras = ["crisalida","buho","sushi","abrigo","frio","botella","otorrinolaringologo"]
+palabraelegida=(random.choice(palabras))
+resultado = ["_"] * len(palabraelegida)
+intentos = 7
+while intentos > 0 and "_" in resultado:
+    print(" ".join(resultado))
+    print(f"te quedan {intentos} intentos")
+    letraescogida = input ("Escribe una letra:").lower()
+    if letraescogida in palabraelegida:
+        for i, letra in enumerate(palabraelegida):
+            if letra == letraescogida:
+                resultado[i] = letraescogida
+        print("La letra si esta en la palabra")
+    else:
+        intentos -=1
+        print("La letra no esta en la palabra")
+if "_" not in resultado: 
+    print("Correcto la palabra era:", palabraelegida) 
+else: 
+    print("Perdiste. La palabra era:", palabraelegida)
